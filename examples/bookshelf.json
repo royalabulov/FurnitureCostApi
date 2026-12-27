@@ -1,0 +1,14 @@
+{
+  "productName": "Bookshelf",
+  "parts": [
+    { "name": "Side", "materialId": 1, "widthMm": 300, "lengthMm": 1800, "quantity": 2, "edgedWidthSides": 2, "edgedLengthSides": 2 },
+    { "name": "Shelf", "materialId": 1, "widthMm": 300, "lengthMm": 800, "quantity": 4, "edgedWidthSides": 2, "edgedLengthSides": 1 },
+    { "name": "Back", "materialId": 1, "widthMm": 800, "lengthMm": 1450, "quantity": 1 }
+  ],
+  "edgeBandMaterialId": 2,
+  "hardware": [{ "materialId": 3, "quantity": 24 }],
+  "wastePercent": 15,
+  "labourHours": 3,
+  "labourRate": 10,
+  "markupPercent": 30
+}

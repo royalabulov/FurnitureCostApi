@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FurnitureCostApi.Tests/FurnitureCostApi.Tests.csproj" />
+  <Project Path="FurnitureCostApi/FurnitureCostApi.csproj" />
+</Solution>
