@@ -1,0 +1,15 @@
+{
+  "name": "Bedroom",
+  "cabinets": [
+    { "name": "Wardrobe", "widthMm": 1200, "heightMm": 2200, "depthMm": 600, "shelves": 4, "doors": 2, "boardMaterialId": 1, "backMaterialId": 2 },
+    { "name": "Bedside", "widthMm": 450, "heightMm": 500, "depthMm": 400, "shelves": 1, "doors": 1, "boardMaterialId": 1, "backMaterialId": 2, "quantity": 2 }
+  ],
+  "parts": [
+    { "name": "Mirror frame", "materialId": 1, "widthMm": 80, "lengthMm": 1200, "quantity": 4, "edgedLengthSides": 2 }
+  ],
+  "edgeBandMaterialId": 3,
+  "hardware": [{ "materialId": 4, "quantity": 12 }],
+  "labourHours": 14,
+  "labourRate": 10,
+  "markupPercent": 30
+}

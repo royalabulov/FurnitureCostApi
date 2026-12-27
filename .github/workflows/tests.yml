@@ -21,3 +21,28 @@ jobs:
 
       - name: Run tests
         run: dotnet test
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Start the API and its database
+        run: docker compose up --build --detach
+
+      - name: Plan the example from the README
+        run: |
+          curl --fail --silent --show-error --retry 20 --retry-delay 2 --retry-all-errors http://localhost:5080/api/materials
+          curl --fail --silent --show-error -H "Content-Type: application/json" -d @examples/bedroom.json http://localhost:5080/api/plans
+          for attempt in $(seq 30); do
+            curl --fail --silent --show-error http://localhost:5080/api/plans/1 > plan.json
+            if [ "$(jq -r .status plan.json)" = "Completed" ]; then break; fi
+            sleep 1
+          done
+          jq --exit-status '.status == "Completed" and .salePrice > 0' plan.json
+          curl --fail --silent --show-error http://localhost:5080/api/plans/1/sheets/1 | grep --quiet "<svg"
+
+      - name: Show the logs
+        if: failure()
+        run: docker compose logs

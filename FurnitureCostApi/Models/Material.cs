@@ -23,4 +23,10 @@ public class Material
 
     /// <summary>Only set for sheets.</summary>
     public int? SheetLengthMm { get; set; }
+
+    /// <summary>Only set for sheets.</summary>
+    public int? ThicknessMm { get; set; }
+
+    /// <summary>The grain runs along the sheet's length. Parts of such a sheet are never turned.</summary>
+    public bool HasGrain { get; set; }
 }

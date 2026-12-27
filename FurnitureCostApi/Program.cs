@@ -13,9 +13,12 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ValidationExceptionHandler>();
 builder.Services.AddValidatorsFromAssemblyContaining<MaterialRequestValidator>();
-builder.Services.AddScoped<QuoteService>();
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("Default")));
+builder.Services.Configure<PlanningOptions>(builder.Configuration.GetSection("Planning"));
+builder.Services.AddScoped<PlanService>();
+builder.Services.AddSingleton<PlanQueue>();
+builder.Services.AddHostedService<PlanWorker>();
+builder.Services.AddDbContextFactory<AppDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 
 var app = builder.Build();
 

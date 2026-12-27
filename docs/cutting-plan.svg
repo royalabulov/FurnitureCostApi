@@ -1,0 +1,80 @@
+<svg viewBox="-170 -170 3140 2410" xmlns="http://www.w3.org/2000/svg">
+  <style>svg { background: #fff; font-family: Arial, sans-serif; }
+.sheet { fill: url(#waste); stroke: #333; stroke-width: 4; }
+.piece { fill: #f6e7cf; stroke: #333; stroke-width: 3; }
+text { fill: #222; text-anchor: middle; dominant-baseline: central; }
+.title { font-size: 56px; font-weight: bold; text-anchor: start; }
+.size { font-size: 48px; }
+.dimension { stroke: #555; stroke-width: 3; }</style>
+  <defs>
+    <pattern id="waste" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect x="0" y="0" width="24" height="24" fill="#fff" />
+      <rect x="0" y="0" width="3" height="24" fill="#bbb" />
+    </pattern>
+  </defs>
+  <text class="title" x="0" y="-85">Bedroom, sheet 1 of 4, Oak laminated board 16 mm</text>
+  <rect class="sheet" x="0" y="0" width="2800" height="2070" />
+  <rect class="piece" x="10" y="10" width="1200" height="80" />
+  <g transform="translate(610 50)" font-size="30.8">
+    <text y="-18.5">Mirror frame</text>
+    <text y="18.5">80 × 1200</text>
+  </g>
+  <rect class="piece" x="10" y="94" width="2196" height="596" />
+  <g transform="translate(1108 392)" font-size="52">
+    <text y="-31.2">Wardrobe door</text>
+    <text y="31.2">596 × 2196</text>
+  </g>
+  <rect class="piece" x="2210" y="94" width="496" height="446" />
+  <g transform="translate(2458 317)" font-size="52">
+    <text y="-31.2">Bedside door</text>
+    <text y="31.2">446 × 496</text>
+  </g>
+  <rect class="piece" x="1214" y="10" width="1200" height="80" />
+  <g transform="translate(1814 50)" font-size="30.8">
+    <text y="-18.5">Mirror frame</text>
+    <text y="18.5">80 × 1200</text>
+  </g>
+  <rect class="piece" x="10" y="694" width="2200" height="581" />
+  <g transform="translate(1110 984.5)" font-size="52">
+    <text y="-31.2">Wardrobe side</text>
+    <text y="31.2">581 × 2200</text>
+  </g>
+  <rect class="piece" x="2214" y="694" width="496" height="446" />
+  <g transform="translate(2462 917)" font-size="52">
+    <text y="-31.2">Bedside door</text>
+    <text y="31.2">446 × 496</text>
+  </g>
+  <rect class="piece" x="10" y="1279" width="500" height="381" />
+  <g transform="translate(260 1469.5)" font-size="52">
+    <text y="-31.2">Bedside side</text>
+    <text y="31.2">381 × 500</text>
+  </g>
+  <rect class="piece" x="514" y="1279" width="2200" height="581" />
+  <g transform="translate(1614 1569.5)" font-size="52">
+    <text y="-31.2">Wardrobe side</text>
+    <text y="31.2">581 × 2200</text>
+  </g>
+  <rect class="piece" x="10" y="1664" width="500" height="381" />
+  <g transform="translate(260 1854.5)" font-size="52">
+    <text y="-31.2">Bedside side</text>
+    <text y="31.2">381 × 500</text>
+  </g>
+  <rect class="piece" x="514" y="1864" width="1200" height="80" />
+  <g transform="translate(1114 1904)" font-size="30.8">
+    <text y="-18.5">Mirror frame</text>
+    <text y="18.5">80 × 1200</text>
+  </g>
+  <rect class="piece" x="514" y="1948" width="1200" height="80" />
+  <g transform="translate(1114 1988)" font-size="30.8">
+    <text y="-18.5">Mirror frame</text>
+    <text y="18.5">80 × 1200</text>
+  </g>
+  <line class="dimension" x1="0" y1="2120" x2="2800" y2="2120" />
+  <line class="dimension" x1="0" y1="2100" x2="0" y2="2140" />
+  <line class="dimension" x1="2800" y1="2100" x2="2800" y2="2140" />
+  <text class="size" x="1400" y="2170">2800</text>
+  <line class="dimension" x1="-50" y1="0" x2="-50" y2="2070" />
+  <line class="dimension" x1="-70" y1="0" x2="-30" y2="0" />
+  <line class="dimension" x1="-70" y1="2070" x2="-30" y2="2070" />
+  <text class="size" x="0" y="0" transform="translate(-100 1035) rotate(-90)">2070</text>
+</svg>

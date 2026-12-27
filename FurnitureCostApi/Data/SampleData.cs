@@ -11,10 +11,19 @@ public static class SampleData
         if (await db.Materials.AnyAsync())
             return;
 
-        db.Materials.AddRange(
-            new Material { Id = 1, Name = "Laminated board 16 mm", Type = MaterialType.Sheet, Price = 90m, SheetWidthMm = 2070, SheetLengthMm = 2800 },
-            new Material { Id = 2, Name = "Edge band 0.4 mm", Type = MaterialType.EdgeBand, Price = 0.60m },
-            new Material { Id = 3, Name = "Confirmat screw", Type = MaterialType.Hardware, Price = 0.50m });
-        await db.SaveChangesAsync();
+        Material[] materials =
+        [
+            new() { Name = "Oak laminated board 16 mm", Type = MaterialType.Sheet, Price = 90m, SheetWidthMm = 2070, SheetLengthMm = 2800, ThicknessMm = 16, HasGrain = true },
+            new() { Name = "HDF back panel 3 mm", Type = MaterialType.Sheet, Price = 25m, SheetWidthMm = 2070, SheetLengthMm = 2800, ThicknessMm = 3 },
+            new() { Name = "Edge band 0.4 mm", Type = MaterialType.EdgeBand, Price = 0.60m },
+            new() { Name = "Hinge", Type = MaterialType.Hardware, Price = 2.50m }
+        ];
+
+        // One by one, so the examples can rely on the numbers 1 to 4.
+        foreach (var material in materials)
+        {
+            db.Materials.Add(material);
+            await db.SaveChangesAsync();
+        }
     }
 }

@@ -1,0 +1,30 @@
+# For local use. The database password is not a secret, and both ports are only open on this computer.
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:5080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Default: Host=db;Database=furniture;Username=furniture;Password=furniture;GSS Encryption Mode=Disable
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:18-alpine
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_USER: furniture
+      POSTGRES_PASSWORD: furniture
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: pg_isready -U furniture -h localhost
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  database:

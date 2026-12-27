@@ -45,7 +45,7 @@ public class MaterialsController(AppDbContext db, IValidator<MaterialRequest> va
         return NoContent();
     }
 
-    /// <summary>Saved quotes keep their own copy of names and prices, so a used material can be deleted.</summary>
+    /// <summary>Saved plans keep their own copy of the materials, so a used material can be deleted.</summary>
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
         => await db.Materials.Where(material => material.Id == id).ExecuteDeleteAsync(cancellationToken) == 1
@@ -59,5 +59,7 @@ public class MaterialsController(AppDbContext db, IValidator<MaterialRequest> va
         material.Price = request.Price;
         material.SheetWidthMm = request.SheetWidthMm;
         material.SheetLengthMm = request.SheetLengthMm;
+        material.ThicknessMm = request.ThicknessMm;
+        material.HasGrain = request.HasGrain;
     }
 }
